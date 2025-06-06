@@ -45,6 +45,8 @@ nnoremap <Leader>gla :LAckAdd
 nnoremap <Leader>dg :diffget<cr>
 nnoremap <Leader>dp :diffput<cr>
 
+nnoremap <Leader>ti :CocCommand document.toggleInlayHint<cr>
+
 let g:ctrlp_max_files=0
 let g:ctrlp_custom_ignore='node_modules\|DS_Store\|build'
 

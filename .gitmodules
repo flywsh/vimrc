@@ -13,3 +13,6 @@
 [submodule "my_plugins/coc.nvim"]
 	path = my_plugins/coc.nvim
 	url = https://github.com/neoclide/coc.nvim.git
+[submodule "sources_forked/windsurf.vim"]
+	path = sources_forked/windsurf.vim
+	url = git@github.com:Exafunction/windsurf.vim.git
