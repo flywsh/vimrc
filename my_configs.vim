@@ -69,53 +69,6 @@ if isdirectory(expand('~/.fzf'))
     nnoremap <Leader>f :FZF<cr>
 endif
 
-let use_ycm = 0
-if (use_ycm == 1) && filereadable(expand("~/.vim/bundle/YouCompleteMe/autoload/youcompleteme.vim"))
-    let g:ycm_autoclose_preview_window_after_completion=1
-    let g:ycm_autoclose_preview_window_after_insertion=1
-    let g:ycm_auto_hover=''
-    let g:ycm_show_diagnostics_ui=0
-    let g:ycm_path_to_python_interpreter="python3"
-    let g:ycm_clangd_binary_path="/opt/bats/bin/clangd"
-    let g:ycm_use_clangd=1
-    let g:ycm_clangd_args=['-j=1', '-pretty', '--pch-storage=memory', '--background-index', '--all-scopes-completion', '--completion-style=detailed']
-    let g:ycm_clangd_uses_ycmd_caching=1
-    let g:ycm_confirm_extra_conf=0
-
-    let g:ycm_keep_logfiles=0
-    let g:ycm_log_level='warning'
-
-    let g:ycm_filetype_blacklist = {
-          \ 'tagbar': 1,
-          \ 'notes': 1,
-          \ 'markdown': 1,
-          \ 'netrw': 1,
-          \ 'unite': 1,
-          \ 'text': 1,
-          \ 'vimwiki': 1,
-          \ 'pandoc': 1,
-          \ 'infolog': 1,
-          \ 'leaderf': 1,
-          \ 'mail': 1,
-          \ 'vim': 1,
-          \ 'ctrlp': 1
-          \}
-
-    set rtp+=~/.vim/bundle/YouCompleteMe
-    source ~/.vim/bundle/YouCompleteMe/autoload/youcompleteme.vim
-
-    set completeopt-=preview
-
-    nnoremap <leader>vj :vsplit \| YcmCompleter GoTo<cr>
-    nnoremap <leader>sj :split \| YcmCompleter GoTo<cr>
-    nnoremap <leader>tj :tab split \| YcmCompleter GoTo<cr>
-    nnoremap <leader>j :YcmCompleter GoTo<cr>
-    nnoremap <leader>jt :YcmCompleter GetType<CR>
-    nnoremap <leader>jf :YcmCompleter FixIt<CR>
-    nnoremap <Leader>jc :YcmCompleter GoToCallers<cr>
-    nnoremap <Leader>jd :YcmDiags<cr>
-endif
-
 let $TMPDIR='/var/tmp/'
 let maplocalleader='\\'
 
@@ -148,3 +101,4 @@ au BufRead,BufNewFile *.inc  set filetype=cpp
 au BufRead,BufNewFile *.sqli set filetype=sql
 
 source ~/.vim_runtime/coc_config.vim
+nnoremap <silent> gv :call CocActionAsync('jumpDefinition', 'vsplit')<CR>
