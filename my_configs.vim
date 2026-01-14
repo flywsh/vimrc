@@ -36,6 +36,9 @@ nnoremap <Leader>as :AS<cr>
 nnoremap <Leader>av :AV<cr>
 nnoremap <Leader>at :AT<cr>
 
+if executable('rg')
+    let g:ackprg = 'rg --vimgrep --smart-case'
+endif
 cnoreabbrev Ack Ack!
 nnoremap <Leader>gg :Ack -a <cword><cr>
 nnoremap <Leader>ga :AckAdd
