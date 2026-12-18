@@ -70,9 +70,6 @@ nnoremap <Leader>dp :diffput<cr>
 
 nnoremap <Leader>ti :CocCommand document.toggleInlayHint<cr>
 
-let g:ctrlp_max_files=0
-let g:ctrlp_custom_ignore='node_modules\|DS_Store\|build'
-
 " " ALE settings:
 " let g:ale_c_build_dir_names=['build', 'bin', '.']
 " let g:ale_cpp_clang_options = '-std=c++20 -Wall'
@@ -87,10 +84,44 @@ let g:ctrlp_custom_ignore='node_modules\|DS_Store\|build'
 " let g:ale_lint_delay=1000
 " let g:ale_c_parse_compile_commands=1
 
+" fzf + fzf.vim (replaces CtrlP, MRU and BufExplorer)
 if isdirectory(expand('~/.fzf'))
     set rtp+=~/.fzf
-    nnoremap <Leader>f :FZF<cr>
 endif
+let g:fzf_layout = { 'window': { 'width': 0.9, 'height': 0.8 } }
+let g:fzf_vim = {}
+let g:fzf_vim.preview_window = ['right,50%', 'ctrl-/']
+nnoremap <silent> <Leader>f  :Files<CR>
+nnoremap <silent> <C-p>      :Files<CR>
+nnoremap <silent> <Leader>ff :History<CR>
+nnoremap <silent> <Leader>o  :Buffers<CR>
+nnoremap <silent> <Leader>/  :Rg<CR>
+nnoremap <silent> <Leader>*  :Rg <C-r><C-w><CR>
+nnoremap <silent> <Leader>l  :BLines<CR>
+nnoremap <silent> <Leader>gc :Commits<CR>
+
+" Editor settings
+set scrolloff=5 sidescrolloff=8
+set splitright splitbelow
+set timeoutlen=400 ttimeoutlen=10
+set wildoptions=pum,fuzzy
+set smoothscroll
+set jumpoptions=stack
+set foldmethod=syntax foldlevel=99
+set diffopt+=algorithm:histogram,linematch:60
+
+" Copy yanks to the clipboard: tmux buffer/ssh via OSC 52, and the X desktop via xclip
+" (GNOME Terminal ignores OSC 52, so xclip is what reaches the desktop clipboard)
+function! s:CopyYank() abort
+    if v:event.operator isnot# 'y' || v:event.regname isnot# ''
+        return
+    endif
+    execute 'OSCYankRegister "'
+    if !empty($DISPLAY) && executable('xclip')
+        call system('xclip -in -selection clipboard >/dev/null 2>&1', getreg('"'))
+    endif
+endfunction
+autocmd TextYankPost * call s:CopyYank()
 
 let $TMPDIR='/var/tmp/'
 let maplocalleader='\\'

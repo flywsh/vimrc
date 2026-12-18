@@ -16,3 +16,12 @@
 [submodule "sources_forked/windsurf.vim"]
 	path = sources_forked/windsurf.vim
 	url = git@github.com:Exafunction/windsurf.vim.git
+[submodule "my_plugins/fzf.vim"]
+	path = my_plugins/fzf.vim
+	url = https://github.com/junegunn/fzf.vim
+[submodule "my_plugins/vim-oscyank"]
+	path = my_plugins/vim-oscyank
+	url = https://github.com/ojroques/vim-oscyank
+[submodule "my_plugins/vim-sleuth"]
+	path = my_plugins/vim-sleuth
+	url = https://github.com/tpope/vim-sleuth
