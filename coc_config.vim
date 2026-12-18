@@ -160,3 +160,10 @@ nnoremap <silent><nowait> <space>j  :<C-u>CocNext<CR>
 nnoremap <silent><nowait> <space>k  :<C-u>CocPrev<CR>
 " Resume latest coc list
 nnoremap <silent><nowait> <space>p  :<C-u>CocListResume<CR>
+
+" Close stuck coc floats (diagnostics/hover) when leaving the window or entering insert mode
+augroup coc_float_cleanup
+  autocmd!
+  autocmd WinLeave,BufLeave,TabLeave,InsertEnter * silent! call coc#float#close_all()
+augroup end
+nnoremap <silent> <Leader>k :call coc#float#close_all()<CR>
