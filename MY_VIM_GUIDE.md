@@ -114,7 +114,7 @@ Built-in reminders: `<C-o>`/`<C-i>` jump back/forward, `<C-w>=` equalise splits,
 | **windsurf (Codeium)** | AI completion. Run `:Codeium Auth` once. `<Tab>` belongs to coc, so `<M-]>` / `<M-[>` cycle suggestions; to accept, map a key e.g. `imap <script><silent><nowait><expr> <C-g> codeium#Accept()`. `:Codeium Disable` / `Enable` |
 
 ## 7. Language/syntax packs in use
-`vim-cpp-enhanced-highlight`, `vim-go` (`:GoBuild`, `:GoTest`, `:GoDef`), `rust.vim`, `vim-markdown`, `nginx.vim`.
+`vim-cpp-modern` (C/C++11–26: attributes, concepts, coroutines, std library; member and attribute highlighting enabled), `vim-go` (`:GoBuild`, `:GoTest`, `:GoDef`), `rust.vim`, `vim-markdown`, `nginx.vim`.
 
 ## 8. Look & feel
 `gruvbox` colorscheme, `lightline` statusline (shows coc status), `set_tabline`.

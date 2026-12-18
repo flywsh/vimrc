@@ -25,3 +25,6 @@
 [submodule "my_plugins/vim-sleuth"]
 	path = my_plugins/vim-sleuth
 	url = https://github.com/tpope/vim-sleuth
+[submodule "my_plugins/vim-cpp-modern"]
+	path = my_plugins/vim-cpp-modern
+	url = https://github.com/bfrg/vim-cpp-modern

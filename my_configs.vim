@@ -166,6 +166,10 @@ autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1 && exists('b:NERDTr
 
 " autocmd BufWritePre * :%s/\s\+$//e
 
+" vim-cpp-modern: function highlighting is on by default
+let g:cpp_attributes_highlight = 1
+let g:cpp_member_highlight = 1
+
 au BufRead,BufNewFile *.inc  set filetype=cpp
 au BufRead,BufNewFile *.sqli set filetype=sql
 
